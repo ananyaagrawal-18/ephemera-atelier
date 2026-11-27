@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPHEMERA // Atelier of Kinetic &amp; Sensory Objects</title>
+  <meta name="description" content="A tactile e-commerce gallery of kinetic desk sculptures, acoustic brass instruments, optical prisms, and living micro-ecosystems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Sensory Telemetry Bar -->
+  <div class="ticker-bar" aria-label="Atelier announcements">
+    <div class="ticker-track">
+      <span>EDITION 04 // HAND-CALIBRATED KINETIC OBJECTS</span>
+      <span class="dot">◆</span>
+      <span>COMPLIMENTARY INSURED SHIPPING OVER $180</span>
+      <span class="dot">◆</span>
+      <span>CURATE 3+ OBJECTS IN THE DESK STUDIO FOR 15% OFF</span>
+      <span class="dot">◆</span>
+      <span>USE CODE <strong>ATELIER15</strong> AT CHECKOUT</span>
+      <span class="dot">◆</span>
+      <span>EDITION 04 // HAND-CALIBRATED KINETIC OBJECTS</span>
+      <span class="dot">◆</span>
+      <span>COMPLIMENTARY INSURED SHIPPING OVER $180</span>
+      <span class="dot">◆</span>
+      <span>CURATE 3+ OBJECTS IN THE DESK STUDIO FOR 15% OFF</span>
+      <span class="dot">◆</span>
+      <span>USE CODE <strong>ATELIER15</strong> AT CHECKOUT</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Ephemera Atelier Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.6"/>
+            <ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(-28 16 16)" stroke="#E84A27" stroke-width="1.6"/>
+            <circle cx="16" cy="16" r="2.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">EPHEMERA</span>
+          <span class="brand-sub">KINETIC ATELIER</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#catalog" class="nav-link">Objects</a>
+        <a href="#desk-studio" class="nav-link">Desk Studio <span class="nav-pill">Interactive</span></a>
+        <a href="#telemetry" class="nav-link">Craft &amp; Physics</a>
+        <a href="#journal" class="nav-link">Collector Notes</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-pill-btn" id="searchTrigger" type="button" title="Search objects (Ctrl + K)" aria-label="Search objects">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="M20 20L16.5 16.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="btn-label hide-sm">Search</span>
+          <kbd class="kbd-hint hide-md">⌘K</kbd>
+        </button>
+
+        <button class="icon-pill-btn" id="soundToggle" type="button" aria-pressed="false" title="Toggle tactile sound synthesis">
+          <span class="sound-waves" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="btn-label hide-sm" id="soundLabel">Sound: Off</span>
+        </button>
+
+        <button class="icon-pill-btn wishlist-trigger" id="wishlistTrigger" type="button" aria-label="Saved objects">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20.5s-7.5-4.7-9.5-9.1C1 8.1 3.1 4.5 6.8 4.5c2.1 0 3.9 1.1 5.2 2.8 1.3-1.7 3.1-2.8 5.2-2.8 3.7 0 5.8 3.6 4.3 6.9-2 4.4-9.5 9.1-9.5 9.1z"/>
+          </svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button class="cart-btn" id="cartTrigger" type="button" aria-label="Open Atelier Bag">
+          <span>Bag</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Nav -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#catalog" class="mobile-nav-link">01 // Curated Objects</a>
+      <a href="#desk-studio" class="mobile-nav-link">02 // Interactive Desk Studio</a>
+      <a href="#telemetry" class="mobile-nav-link">03 // Craft &amp; Physics</a>
+      <a href="#journal" class="mobile-nav-link">04 // Collector Notes</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section with Live Interactive Kinetic Physics Canvas -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="status-dot"></span>
+            <span class="mono-tag">ARCHIVE NO. 04 — ZÜRICH &amp; KYOTO EDITION</span>
+          </div>
+          <h1 class="hero-title">
+            Objects that <span class="serif-italic">think</span> in brass, light &amp; gravity.
+          </h1>
+          <p class="hero-subtitle">
+            Welcome to the world’s first <strong>tactile desk object gallery</strong>. Every sculpture, optical sundial, and acoustic instrument is calibrated to slow down thought—customize finishes live, test spatial harmony on our interactive Desk Mat, and collect serialized small-batch artifacts.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#catalog" class="btn-primary">
+              <span>Explore 08 Artifacts</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#desk-studio" class="btn-secondary">
+              <span>Launch Desk Studio</span>
+              <span class="tag-mini">-15% Set</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-val">0.02<small>mm</small></span>
+              <span class="metric-label">CNC Brass Tolerance</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">432<small>Hz</small></span>
+              <span class="metric-label">Tuned Chime Resonance</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val">250</span>
+              <span class="metric-label">Serialized Batch Cap</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Physics Playground Card -->
+        <div class="hero-stage-card">
+          <div class="stage-header">
+            <span class="mono-tag">LIVE SIMULATOR // ORBITAL PENDULUM NO. 01</span>
+            <span class="stage-pill">Move cursor to bend gravity</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="heroKineticCanvas" aria-label="Interactive orbital kinetic pendulum visualization"></canvas>
+            <div class="canvas-overlay-badge">
+              <span>AURELIA GYRO-PENDULUM</span>
+              <strong>$240</strong>
+            </div>
+          </div>
+          <div class="stage-controls">
+            <label class="control-chip">
+              <span>Momentum</span>
+              <input type="range" id="simSpeed" min="0.4" max="2.2" step="0.1" value="1" />
+            </label>
+            <label class="control-chip">
+              <span>Refraction</span>
+              <input type="range" id="simRefraction" min="1" max="5" step="1" value="3" />
+            </label>
+            <button type="button" class="stage-quick-buy" id="heroQuickInspect">
+              Inspect &amp; Buy →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sensory Categories Strip -->
+    <section class="sensory-strip" aria-label="Sensory disciplines">
+      <div class="strip-inner">
+        <button class="discipline-card active" data-category="all" type="button">
+          <span class="disc-num">00</span>
+          <span class="disc-name">All Artifacts</span>
+          <span class="disc-count">08</span>
+        </button>
+        <button class="discipline-card" data-category="kinetic" type="button">
+          <span class="disc-num">01</span>
+          <span class="disc-name">Kinetic Physics</span>
+          <span class="disc-count">03</span>
+        </button>
+        <button class="discipline-card" data-category="optics" type="button">
+          <span class="disc-num">02</span>
+          <span class="disc-name">Solar &amp; Optics</span>
+          <span class="disc-count">02</span>
+        </button>
+        <button class="discipline-card" data-category="acoustic" type="button">
+          <span class="disc-num">03</span>
+          <span class="disc-name">Acoustic Brass</span>
+          <span class="disc-count">02</span>
+        </button>
+        <button class="discipline-card" data-category="botanical" type="button">
+          <span class="disc-num">04</span>
+          <span class="disc-name">Living Silica</span>
+          <span class="disc-count">01</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Curated Catalog Section -->
+    <section class="catalog-section" id="catalog">
+      <div class="section-head">
+        <div>
+          <span class="mono-tag">CURATED INVENTORY // EDITION 04</span>
+          <h2 class="section-title">Tactile Objects &amp; Instruments</h2>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="inline-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <path d="M20 20L16.5 16.5" stroke-linecap="round"></path>
+            </svg>
+            <input type="search" id="catalogSearch" placeholder="Filter by name, material, feel..." aria-label="Filter catalog" />
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort objects">
+            <option value="featured">Sort: Curator Pick</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="mass-desc">Heaviest Mass (g)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Feedback -->
+      <div class="filter-status" id="filterStatus" hidden>
+        <span id="filterSummaryText"></span>
+        <button type="button" id="resetFiltersBtn" class="text-link">Reset all filters</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid">
+        <!-- Populated dynamically by app.js with live SVG & finish switching -->
+      </div>
+    </section>
+
+    <!-- UNIQUE FEATURE: Interactive Spatial Desk Studio -->
+    <section class="studio-section" id="desk-studio">
+      <div class="studio-shell">
+        <div class="studio-header">
+          <div>
+            <span class="mono-tag accent">NEVER-SEEN-BEFORE // SPATIAL CURATOR</span>
+            <h2 class="section-title">The Desk Studio — Compose Your Sanctuary</h2>
+            <p class="studio-desc">
+              Select up to <strong>4 objects</strong> below to place them onto an architectural wool-felt desk mat. Watch live weight balance, acoustic harmony, and unlock an automatic <strong>15% Atelier Set Discount</strong> when you place 3 or more artifacts.
+            </p>
+          </div>
+          <div class="studio-telemetry-box">
+            <div class="tel-stat">
+              <span class="tel-label">TOTAL MASS</span>
+              <span class="tel-value" id="studioMass">0 g</span>
+            </div>
+            <div class="tel-stat">
+              <span class="tel-label">HARMONY INDEX</span>
+              <span class="tel-value" id="studioHarmony">0%</span>
+            </div>
+            <div class="tel-stat">
+              <span class="tel-label">BUNDLE SAVING</span>
+              <span class="tel-value accent-txt" id="studioDiscount">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-workspace">
+          <!-- Left: Object Palette -->
+          <div class="studio-palette">
+            <div class="palette-title">
+              <span>01 // Click to Place on Desk</span>
+              <button type="button" id="clearStudioBtn" class="text-link">Clear Mat</button>
+            </div>
+            <div class="palette-list" id="studioPalette">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Live Architectural Desk Mat -->
+          <div class="desk-mat-container">
+            <div class="mat-surface-controls">
+              <span class="mono-tag">SURFACE MATERIAL:</span>
+              <div class="mat-swatches">
+                <button type="button" class="mat-btn active" data-mat="felt" title="Warm Oatmeal Felt">Oatmeal Felt</button>
+                <button type="button" class="mat-btn" data-mat="travertine" title="Italian Travertine">Travertine</button>
+                <button type="button" class="mat-btn" data-mat="walnut" title="Smoked Ash">Smoked Ash</button>
+              </div>
+            </div>
+
+            <div class="desk-mat" id="deskMat" data-surface="felt">
+              <div class="mat-grid-lines" aria-hidden="true"></div>
+              <div class="mat-slots" id="matSlots">
+                <!-- 4 interactive spatial slots -->
+              </div>
+              <div class="mat-corner-label">SCALE 1:1 // EPHEMERA ARCHITECTURAL MAT</div>
+            </div>
+
+            <div class="studio-footer-bar">
+              <div class="studio-price-summary">
+                <span class="studio-count" id="studioCountLabel">0 of 4 slots occupied</span>
+                <div class="studio-totals">
+                  <span class="old-price" id="studioOriginalPrice" hidden>$0</span>
+                  <strong class="final-price" id="studioFinalPrice">$0</strong>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" id="addStudioBundleBtn" disabled>
+                Add Curated Setup to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft & Physics Specifications Strip -->
+    <section class="telemetry-section" id="telemetry">
+      <div class="telemetry-grid">
+        <div class="telemetry-intro">
+          <span class="mono-tag">MATERIAL INTEGRITY</span>
+          <h2>Why solid brass, borosilicate &amp; raw ceramic?</h2>
+          <p>Digital workspaces strip away physical feedback. Each Ephemera artifact is machined without plastics or glued joints—designed to develop a living patina alongside decades of focus.</p>
+        </div>
+        <div class="spec-cards">
+          <article class="spec-card">
+            <span class="spec-index">01</span>
+            <h3>Zero-Friction Bearings</h3>
+            <p>Hybrid silicon-nitride ceramic bearings deliver silent rotations up to 4 minutes per impulse.</p>
+          </article>
+          <article class="spec-card">
+            <span class="spec-index">02</span>
+            <h3>Optical K9 &amp; Quartz</h3>
+            <p>Hand-chamfered prisms cast calibrated spectral arcs across paper as afternoon sun shifts.</p>
+          </article>
+          <article class="spec-card">
+            <span class="spec-index">03</span>
+            <h3>Serialized Provenance</h3>
+            <p>Every base plate is laser-etched with its edition number, batch date, and custom monogram.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collector Notes / Reviews -->
+    <section class="journal-section" id="journal">
+      <div class="section-head">
+        <div>
+          <span class="mono-tag">COLLECTOR DISPATCHES</span>
+          <h2 class="section-title">On Desks Worldwide</h2>
+        </div>
+      </div>
+      <div class="notes-grid">
+        <blockquote class="note-card">
+          <p>“The Aurelia Pendulum sits beside my mechanical keyboard like a quiet metronome. When compiling builds, watching its brass rings settle resets my pace immediately.”</p>
+          <footer>
+            <strong>Soren Lindqvist</strong>
+            <span>Principal Systems Architect — Copenhagen</span>
+          </footer>
+        </blockquote>
+        <blockquote class="note-card">
+          <p>“I used the Desk Studio to pair the Heliodon Prism with the Koto Chime. The 15% bundle discount covered express shipping, and the custom engraving on the brass base is museum-grade.”</p>
+          <footer>
+            <strong>Mei-Ling Zhou</strong>
+            <span>Industrial Designer — Tokyo</span>
+          </footer>
+        </blockquote>
+        <blockquote class="note-card">
+          <p>“No batteries, no notifications, no apps. Just 680 grams of cold brushed bronze and optical glass that turns morning sunlight into an hourglass.”</p>
+          <footer>
+            <strong>Arjun Nair</strong>
+            <span>Founding Partner, Studio Veda — Bengaluru</span>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name-lg">EPHEMERA</div>
+        <p>Tactile kinetic sculptures, solar optics, and acoustic desk objects. Engineered in small serialized batches.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#catalog">All Objects</a></li>
+          <li><a href="#desk-studio">Interactive Desk Studio</a></li>
+          <li><a href="#telemetry">Craft &amp; Physics</a></li>
+          <li><a href="#journal">Collector Notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atelier Guarantee</h4>
+        <ul>
+          <li>Lifetime Bearing Servicing</li>
+          <li>30-Day Studio Trial</li>
+          <li>Carbon-Neutral Courier</li>
+          <li>Complimentary Laser Engraving</li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Edition 05 Alerts</h4>
+        <p>Receive private drop coordinates before public release.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="you@studio.com" required aria-label="Email address" />
+          <button type="submit">Join</button>
+        </form>
+        <p class="newsletter-msg" id="newsletterMsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EPHEMERA KINETIC ATELIER. PURE HTML, CSS &amp; VANILLA JS.</span>
+      <span>ZÜRICH · KYOTO · NEW YORK</span>
+    </div>
+  </footer>
+
+  <!-- Atelier Dossier Quick-View & Customizer Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close dossier">✕</button>
+      <div class="modal-body">
+        <div class="modal-stage" id="modalStage">
+          <div class="modal-stage-badge" id="modalEditionTag">EDITION 04</div>
+          <div class="modal-svg-host" id="modalSvgHost"></div>
+          <div class="modal-engrave-preview" id="modalEngravePreview" hidden>
+            ETCHING: <span id="modalEngraveText"></span>
+          </div>
+        </div>
+        <div class="modal-details">
+          <span class="mono-tag" id="modalCategory">KINETIC PHYSICS</span>
+          <h2 id="modalTitle">Object Name</h2>
+          <div class="modal-price-row">
+            <strong class="modal-price" id="modalPrice">$240</strong>
+            <span class="stock-pill" id="modalStock">14 Left in Batch</span>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <!-- Telemetry Specs -->
+          <div class="modal-specs" id="modalSpecs"></div>
+
+          <!-- Finish Selector -->
+          <div class="customizer-block">
+            <label class="customizer-label">Select Material Finish: <strong id="modalFinishName">Raw Brass</strong></label>
+            <div class="finish-pills" id="modalFinishPills"></div>
+          </div>
+
+          <!-- Custom Laser Engraving -->
+          <div class="customizer-block">
+            <label class="customizer-label" for="engravingInput">Complimentary Base Engraving (max 14 chars)</label>
+            <input type="text" id="engravingInput" maxlength="14" placeholder="e.g. M.V. 2026" class="engraving-input" />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-primary flex-1" id="modalAddToBagBtn">Add to Atelier Bag</button>
+            <button type="button" class="btn-secondary" id="modalSendToStudioBtn">+ Place in Studio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Atelier Shopping Bag" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">ATELIER BAG</span>
+        <h3>Your Curated Carry</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <div class="shipping-text" id="shippingText">Add $180 more for complimentary insured shipping</div>
+      <div class="shipping-track">
+        <div class="shipping-fill" id="shippingFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-row" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (try ATELIER15)" aria-label="Promo code" />
+        <button type="submit">Apply</button>
+      </form>
+      <div class="promo-feedback" id="promoFeedback"></div>
+
+      <label class="gift-toggle">
+        <input type="checkbox" id="giftWrapCheck" />
+        <span>Include Japanese Washi Gift Box &amp; Wax Seal (+$12)</span>
+      </label>
+
+      <div class="cart-totals">
+        <div class="total-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+        <div class="total-line discount" id="cartDiscountRow" hidden><span>Atelier Discount</span><span id="cartDiscountVal">-$0</span></div>
+        <div class="total-line"><span>Insured Shipping</span><span id="cartShipping">$18</span></div>
+        <div class="total-line grand"><span>Total</span><span id="cartGrandTotal">$0</span></div>
+      </div>
+
+      <button type="button" class="btn-primary w-full" id="openCheckoutBtn">Proceed to Atelier Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- Saved Wishlist Drawer -->
+  <aside class="cart-drawer" id="wishlistDrawer" aria-label="Saved Objects" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">SAVED ARCHIVE</span>
+        <h3>Bookmarked Objects</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeWishlistBtn" aria-label="Close saved objects">✕</button>
+    </div>
+    <div class="cart-items" id="wishlistItems"></div>
+  </aside>
+
+  <!-- Command Palette Search Modal (Ctrl + K) -->
+  <div class="modal-backdrop" id="searchModalBackdrop" hidden>
+    <div class="command-palette" role="dialog" aria-modal="true" aria-label="Quick object search">
+      <div class="palette-search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M20 20L16.5 16.5" stroke-linecap="round"></path>
+        </svg>
+        <input type="text" id="paletteInput" placeholder="Search objects, brass, prism, kinetic, quiet..." autofocus />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="palette-results" id="paletteResults"></div>
+    </div>
+  </div>
+
+  <!-- Express Atelier Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Close checkout">✕</button>
+
+      <div id="checkoutFormState">
+        <span class="mono-tag">DISPATCH RESERVATION</span>
+        <h2 id="checkoutTitle">Complete Atelier Order</h2>
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-row-2">
+            <label>
+              <span>Full Name</span>
+              <input type="text" id="chkName" required placeholder="Elena Vance" />
+            </label>
+            <label>
+              <span>Email for Tracking</span>
+              <input type="email" id="chkEmail" required placeholder="elena@studio.co" />
+            </label>
+          </div>
+          <label>
+            <span>Shipping Address</span>
+            <input type="text" id="chkAddress" required placeholder="42 Mercer Street, Suite 4B" />
+          </label>
+          <div class="form-row-2">
+            <label>
+              <span>City &amp; Postal</span>
+              <input type="text" id="chkCity" required placeholder="New York, 10013" />
+            </label>
+            <label>
+              <span>Payment Method (Simulated)</span>
+              <select id="chkPay">
+                <option>Atelier Wire / Card •••• 4242</option>
+                <option>Apple Pay Express</option>
+                <option>Studio Invoice Net-15</option>
+              </select>
+            </label>
+          </div>
+          <div class="checkout-summary-pill">
+            <span>Total Due:</span>
+            <strong id="checkoutFinalAmount">$0</strong>
+          </div>
+          <button type="submit" class="btn-primary w-full">Authorize &amp; Mint Serial Numbers</button>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessState" class="checkout-success" hidden>
+        <div class="success-stamp">BATCH RESERVED</div>
+        <h2>Your Objects Are Being Calibrated.</h2>
+        <p id="orderConfirmDetails"></p>
+        <div class="serial-ticket" id="serialTicket"></div>
+        <button type="button" class="btn-primary" id="finishOrderBtn">Return to Gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
